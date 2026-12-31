@@ -10,7 +10,7 @@ import (
 )
 
 const (
-	libraryVersion = "1.1.0"
+	libraryVersion = "1.1.1"
 	userAgent      = "domain-discovery-go/" + libraryVersion
 	mediaType      = "application/json"
 )
