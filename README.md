@@ -66,9 +66,12 @@ Domains & Subdomains Discovery API lets you find domains and subdomains related 
 ```go
 
 // Make request to get a list of all domains matching the criteria without subdomains.
-domainDiscoveryResp, resp, err := client.Get(ctx,
+domainDiscoveryResp, _, err := client.Get(ctx,
     &domaindiscovery.SearchTerms{[]string{"amazon.*"}, nil},
     nil)
+if err != nil {
+    log.Fatal(err)
+}
 
 for _, domainName := range domainDiscoveryResp.DomainsList {
     log.Println(domainName)
@@ -76,9 +79,12 @@ for _, domainName := range domainDiscoveryResp.DomainsList {
 
 
 // Make request to get only subdomains matching the criteria.
-domainDiscoveryResp, resp, err := client.Get(ctx,
+domainDiscoveryResp, _, err = client.Get(ctx,
     nil,
     &domaindiscovery.SearchTerms{[]string{"adidas*"}, []string{"*shoes*"}})
+if err != nil {
+    log.Fatal(err)
+}
 
 log.Println(domainDiscoveryResp.DomainsCount)
 
@@ -88,6 +94,9 @@ resp, err := client.GetRaw(ctx,
     &domaindiscovery.SearchTerms{Include: []string{"amazon.com"}, Exclude: nil},
     &domaindiscovery.SearchTerms{Include: []string{"aws*"}, Exclude: []string{"*portal*", "*beta*"}},
     domaindiscovery.OptionOutputFormat("XML"))
+if err != nil {
+    log.Fatal(err)
+}
 
 log.Println(string(resp.Body))
 

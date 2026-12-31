@@ -139,6 +139,10 @@ func (service domainDiscoveryServiceOp) Get(
 		}
 	}
 
+	if respErr := checkResponse(resp.Response); respErr != nil {
+		return nil, resp, respErr
+	}
+
 	return &domainDiscoveryResp.DomainDiscoveryResponse, resp, nil
 }
 
